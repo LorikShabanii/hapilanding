@@ -1,0 +1,238 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Hapi Bionics design system.
+ *
+ * Light mode is the primary/default experience. Dark mode is available
+ * as a secondary theme via the .dark class on <html>.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Hapi Bionics brand palette */
+  --color-hapi-cyan: var(--hapi-cyan);
+  --color-hapi-blue: var(--hapi-blue);
+  --color-hapi-dark: var(--hapi-dark);
+  --color-hapi-surface: var(--hapi-surface);
+  --color-hapi-card: var(--hapi-card);
+  --color-hapi-border: var(--hapi-border);
+  --color-hapi-text: var(--hapi-text);
+  --color-hapi-muted: var(--hapi-muted);
+  --color-hapi-dim: var(--hapi-dim);
+  --color-hapi-success: var(--hapi-success);
+  --color-hapi-warn: var(--hapi-warn);
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Brand constants */
+  --hapi-cyan: oklch(0.78 0.18 220);
+  --hapi-blue: oklch(0.52 0.2 260);
+  --hapi-dark: oklch(0.15 0.04 260);
+  --hapi-surface: oklch(0.2 0.04 260);
+  --hapi-card: oklch(0.23 0.04 260);
+  --hapi-border: oklch(0.3 0.05 260);
+  --hapi-text: oklch(0.97 0.01 260);
+  --hapi-muted: oklch(0.6 0.06 260);
+  --hapi-dim: oklch(0.4 0.06 260);
+  --hapi-success: oklch(0.75 0.18 160);
+  --hapi-warn: oklch(0.75 0.18 80);
+
+  /* Light mode (primary) */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.15 0.03 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.03 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.03 260);
+  --primary: var(--hapi-blue);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0.01 260);
+  --secondary-foreground: oklch(0.2 0.04 260);
+  --muted: oklch(0.97 0.01 260);
+  --muted-foreground: oklch(0.55 0.05 260);
+  --accent: var(--hapi-cyan);
+  --accent-foreground: oklch(0.15 0.03 260);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.01 260);
+  --input: oklch(0.9 0.01 260);
+  --ring: var(--hapi-blue);
+}
+
+.dark {
+  /* Dark mode (secondary) */
+  --background: var(--hapi-dark);
+  --foreground: var(--hapi-text);
+  --card: var(--hapi-card);
+  --card-foreground: var(--hapi-text);
+  --popover: var(--hapi-card);
+  --popover-foreground: var(--hapi-text);
+  --primary: var(--hapi-cyan);
+  --primary-foreground: var(--hapi-dark);
+  --secondary: var(--hapi-surface);
+  --secondary-foreground: var(--hapi-text);
+  --muted: var(--hapi-surface);
+  --muted-foreground: var(--hapi-muted);
+  --accent: var(--hapi-blue);
+  --accent-foreground: var(--hapi-text);
+  --destructive: oklch(0.65 0.2 25);
+  --destructive-foreground: var(--hapi-text);
+  --border: var(--hapi-border);
+  --input: var(--hapi-border);
+  --ring: var(--hapi-cyan);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ── Landing page specific utilities ─────────────────────── */
+
+@utility hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--color-hapi-cyan) / 3% 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-hapi-cyan) / 3% 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 100%);
+}
+
+@utility hero-glow {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(ellipse, var(--color-hapi-cyan) / 8% 0%, transparent 70%);
+  pointer-events: none;
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, var(--color-hapi-cyan), var(--color-hapi-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility btn-primary {
+  padding: 13px 28px;
+  background: linear-gradient(135deg, var(--color-hapi-cyan), var(--color-hapi-blue));
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+
+  &:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+}
+
+@utility btn-secondary {
+  padding: 13px 28px;
+  background: transparent;
+  color: var(--color-foreground);
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 14px;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-muted-foreground);
+    background: var(--color-foreground) / 3%;
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+
+@utility reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
